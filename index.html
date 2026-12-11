@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06091c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Pocket Astrologer 2027 — Predict Your Month</title>
+<script>document.documentElement.className+=' js';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24' fill='%23f0b64e'%3E✦%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#06091c; --bg1:#0a1128; --surface:rgba(16,24,56,.72); --surface2:rgba(24,34,76,.55);
+  --ink:#f2ecdc; --muted:#a7b0d6; --faint:#77809f;
+  --gold:#f0b64e; --gold2:#ffd98a; --violet:#8b7bff; --magenta:#e86ad0; --blue:#5aa7ff; --teal:#39d0c4;
+  --green:#4ade80; --amber:#fbbf24; --red:#ff5d73;
+  --line:rgba(240,182,78,.22); --line2:rgba(139,123,255,.28);
+  --navh:64px; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold) var(--bg1);scrollbar-width:thin;overflow-x:hidden}
+body{background:var(--bg0);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;max-width:100vw}
+button,select,input,a{-webkit-tap-highlight-color:transparent}
+button,.day,.mchip,.cau,.rate-btn,.icon-btn{touch-action:manipulation}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--magenta));border-radius:6px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold2)}
+::selection{background:rgba(240,182,78,.35)}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+a{color:var(--gold2)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------- background ---------- */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;mix-blend-mode:screen}
+.b1{width:60vw;height:60vw;left:-15vw;top:-20vw;background:radial-gradient(circle,#4c3a9e 0%,transparent 65%);animation:drift1 28s ease-in-out infinite alternate}
+.b2{width:50vw;height:50vw;right:-12vw;top:15vh;background:radial-gradient(circle,#a03d78 0%,transparent 65%);animation:drift2 34s ease-in-out infinite alternate}
+.b3{width:55vw;height:55vw;left:20vw;bottom:-25vw;background:radial-gradient(circle,#1e5f74 0%,transparent 65%);animation:drift3 40s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-8vw,10vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-6vw,-8vh) scale(1.1)}}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+main,nav,footer{position:relative;z-index:2}
+
+/* ---------- boot banner (no-JS / preview mode) ---------- */
+#bootBanner{margin:calc(var(--navh) + var(--sat) + 14px) auto 0;max-width:1180px;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.5);border-radius:14px;
+  padding:14px 18px;font-size:.86rem;line-height:1.55;color:var(--ink)}
+#bootBanner b{color:var(--amber)}
+#bootBanner .bb-title{font-weight:700;font-size:.92rem;color:var(--amber);display:block;margin-bottom:4px}
+html.js #bootBanner{display:none}
+html:not(.js) .hero{padding-top:22px}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;height:calc(var(--navh) + var(--sat));z-index:40;display:flex;align-items:center;gap:14px;
+  padding:var(--sat) clamp(12px,4vw,40px) 0;background:rgba(6,9,28,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.brand em{color:var(--gold);font-style:normal}
+.brand .ed{font-family:'Outfit';font-size:.62rem;font-weight:600;letter-spacing:.18em;color:var(--magenta);border:1px solid rgba(232,106,208,.4);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.navlinks{display:flex;gap:4px;margin-left:auto;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap;transition:.2s}
+.navlinks a:hover{color:var(--ink);background:rgba(139,123,255,.12)}
+.navlinks a.active{color:var(--gold2);background:rgba(240,182,78,.12)}
+.nav-cta{flex:none;font-size:.8rem;font-weight:600;color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:10px;white-space:nowrap;transition:.2s}
+.nav-cta:hover{background:rgba(240,182,78,.14);box-shadow:0 0 18px rgba(240,182,78,.25)}
+section{scroll-margin-top:calc(var(--navh) + var(--sat) + 16px)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(12px,4vw,40px)}
+.hero{padding:calc(var(--navh) + var(--sat) + 52px) 0 30px}
+.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:600;line-height:1.08;letter-spacing:-.01em;
+  background:linear-gradient(100deg,var(--gold2) 10%,var(--magenta) 55%,var(--violet) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:56ch;margin:18px 0 26px;font-size:1.02rem}
+.hero-grid{display:grid;grid-template-columns:1.25fr .8fr;gap:34px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.card h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.card .sub{font-size:.8rem;color:var(--faint)}
+
+.controls{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-top:18px}
+.field label{display:block;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+select{width:100%;appearance:none;-webkit-appearance:none;background:var(--bg1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f0b64e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:12px 34px 12px 12px;font-family:inherit;font-size:16px;font-weight:500;transition:.2s}
+select:hover{border-color:var(--gold)}
+.cusp-note{display:none;margin-top:10px;font-size:.8rem;color:var(--amber)}
+.cusp-note.show{display:block}
+.birth-hint{margin-top:12px;font-size:.78rem;color:var(--faint)}
+
+.moon-card{text-align:center}
+.moon-card svg{width:170px;height:170px;filter:drop-shadow(0 0 26px rgba(240,182,78,.3))}
+.moon-info{font-size:.86rem;color:var(--muted);margin-top:10px}
+.moon-info b{color:var(--ink);font-weight:600}
+.today-badge{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:6px 14px;border-radius:20px;border:1px solid}
+.tb-green{color:var(--green);border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+.tb-yellow{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+.tb-red{color:var(--red);border-color:rgba(255,93,115,.5);background:rgba(255,93,115,.1)}
+.layers-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:left}
+.lm{background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:12px}
+.lm .n{font-family:'Fraunces',serif;color:var(--gold);font-size:1.1rem;font-weight:700}
+.lm .t{font-size:.78rem;font-weight:600;margin:2px 0}
+.lm .d{font-size:.7rem;color:var(--faint);line-height:1.45}
+
+.section{padding:60px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:600}
+.sec-head .tag{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.sec-sub{color:var(--muted);max-width:70ch;margin-bottom:26px;font-size:.95rem}
+#theme{background:radial-gradient(60% 50% at 20% 0%,rgba(139,123,255,.09),transparent)}
+#calendar{background:radial-gradient(55% 45% at 85% 10%,rgba(57,208,196,.07),transparent)}
+#weather{background:radial-gradient(55% 50% at 15% 20%,rgba(240,182,78,.06),transparent)}
+#worksheet{background:radial-gradient(60% 50% at 80% 30%,rgba(232,106,208,.07),transparent)}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.big-num{font-family:'Fraunces',serif;font-size:3.4rem;font-weight:700;line-height:1;color:var(--gold2);text-shadow:0 0 30px rgba(240,182,78,.4)}
+.theme-name{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;margin:6px 0 2px}
+.vibe{color:var(--magenta);font-size:.88rem;font-style:italic;font-family:'Fraunces',serif}
+.doskip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ds{border-radius:10px;padding:10px 12px;font-size:.78rem;line-height:1.5}
+.ds b{display:block;font-size:.64rem;letter-spacing:.16em;margin-bottom:4px}
+.ds.do{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3)}
+.ds.do b{color:var(--green)}
+.ds.skip{background:rgba(255,93,115,.07);border:1px solid rgba(255,93,115,.3)}
+.ds.skip b{color:var(--red)}
+.question{font-family:'Fraunces',serif;font-style:italic;color:var(--gold2);font-size:.92rem;border-left:2px solid var(--gold);padding-left:12px;margin-top:12px}
+.chain{font-size:.74rem;color:var(--faint);margin-top:14px;font-variant-numeric:tabular-nums}
+.sign-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.sign-chip{font-size:.76rem;font-weight:500;padding:5px 10px;border-radius:16px;border:1px solid}
+.sc-g{color:var(--green);border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.sc-r{color:var(--red);border-color:rgba(255,93,115,.4);background:rgba(255,93,115,.07)}
+.tl-label{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+.tl-label.g{color:var(--green)}.tl-label.r{color:var(--red)}
+.tl-note{font-size:.76rem;color:var(--faint);margin-top:12px}
+
+.month-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+.mchip{background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:10px 8px;text-align:center;color:var(--ink);transition:.2s}
+.mchip:hover{transform:translateY(-2px);border-color:var(--gold)}
+.mchip:active{transform:scale(.97)}
+.mchip.active{border-color:var(--gold);background:rgba(240,182,78,.12);box-shadow:0 0 18px rgba(240,182,78,.2)}
+.mchip .mo{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mchip .nu{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--gold2);line-height:1.15}
+.mchip .th{font-size:.62rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cal-layout{display:grid;grid-template-columns:1.5fr .9fr;gap:22px;align-items:start}
+.cal-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cal-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600}
+.cal-badge{font-size:.72rem;font-weight:600;color:var(--magenta);border:1px solid rgba(232,106,208,.4);background:rgba(232,106,208,.08);padding:4px 12px;border-radius:16px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--gold2);font-size:1.1rem;transition:.2s}
+.icon-btn:hover{border-color:var(--gold);box-shadow:0 0 12px rgba(240,182,78,.25)}
+.icon-btn:active{transform:scale(.94)}
+.exp-chip{margin-left:auto;font-size:.72rem;color:var(--teal);border:1px solid rgba(57,208,196,.4);background:rgba(57,208,196,.07);padding:5px 12px;border-radius:16px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.72rem;color:var(--muted);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.d-g{background:var(--green)}.d-y{background:var(--amber)}.d-r{background:var(--red)}
+.weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.weekrow span{text-align:center;font-size:.64rem;font-weight:600;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{position:relative;aspect-ratio:1;min-height:44px;border-radius:11px;border:1px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:transparent;color:var(--ink);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.day:hover{transform:translateY(-2px)}
+.day:active{transform:scale(.95)}
+.day .dn{font-size:.92rem;font-weight:600;line-height:1}
+.day .dg{font-size:.6rem;line-height:1;color:var(--muted);height:.7rem}
+.day .zs{font-size:.62rem;line-height:1;opacity:.85}
+.day.g{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08)}
+.day.g:hover{box-shadow:0 4px 16px rgba(74,222,128,.25)}
+.day.y{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.06)}
+.day.y:hover{box-shadow:0 4px 16px rgba(251,191,36,.22)}
+.day.r{border-color:rgba(255,93,115,.45);background:rgba(255,93,115,.08)}
+.day.r:hover{box-shadow:0 4px 16px rgba(255,93,115,.25)}
+.day.retro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(251,191,36,.09) 6px 9px);pointer-events:none}
+.day.sel{outline:2px solid var(--gold);outline-offset:1px;box-shadow:0 0 20px rgba(240,182,78,.35)}
+.day .star{position:absolute;top:3px;left:5px;font-size:.66rem;color:var(--gold2);text-shadow:0 0 8px rgba(240,182,78,.8)}
+.day .rx{position:absolute;top:3px;right:5px;font-size:.56rem;color:var(--amber)}
+.day.blank{border:none;background:none;pointer-events:none;min-height:0}
+.cal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:none;border-radius:11px;padding:12px 18px;font-size:.85rem;font-weight:600;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(120deg,var(--gold),#ffb054);color:#241a04;box-shadow:0 6px 20px rgba(240,182,78,.25)}
+.btn-gold:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(240,182,78,.4)}
+.btn-ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(240,182,78,.08)}
+.btn-sm{padding:9px 14px;font-size:.76rem;border-radius:9px}
+
+.day-panel{position:sticky;top:calc(var(--navh) + var(--sat) + 20px)}
+.sheet-head{display:none}
+.sheet-scrim{display:none}
+.dp-date{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600}
+.dp-pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 13px;border-radius:16px;border:1px solid;margin:8px 0 4px}
+.dp-rows{margin:12px 0;display:grid;gap:8px}
+.dp-row{display:flex;gap:10px;font-size:.83rem;color:var(--muted);align-items:baseline}
+.dp-row .ic{width:20px;text-align:center;flex:none}
+.dp-row b{color:var(--ink);font-weight:600}
+.verdict{border-left:2px solid var(--gold);background:rgba(240,182,78,.06);border-radius:0 10px 10px 0;padding:12px 14px;font-size:.85rem;line-height:1.65;margin:12px 0}
+.verdict p+p{margin-top:7px}
+.v-warn{color:var(--amber)}.v-bad{color:var(--red)}.v-good{color:var(--green)}
+.rate-row{display:flex;align-items:center;gap:7px;margin:14px 0 6px;flex-wrap:wrap}
+.rate-row .lbl{font-size:.7rem;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.rate-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);font-weight:600;font-size:.9rem;transition:.15s}
+.rate-btn:hover{border-color:var(--teal);color:var(--teal)}
+.rate-btn:active{transform:scale(.92)}
+.rate-btn.on{background:rgba(57,208,196,.18);border-color:var(--teal);color:var(--teal);box-shadow:0 0 12px rgba(57,208,196,.3)}
+.rate-hint{font-size:.7rem;color:var(--faint)}
+.power-list{display:grid;gap:8px;margin-top:10px}
+.power-item{display:flex;gap:10px;align-items:baseline;background:rgba(240,182,78,.07);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:.83rem}
+.power-item .pd{font-family:'Fraunces',serif;font-weight:700;color:var(--gold2);min-width:52px}
+.power-item .pr{color:var(--muted);font-size:.76rem}
+.caution-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cau{font-size:.76rem;font-weight:600;color:var(--red);border:1px solid rgba(255,93,115,.4);background:rgba(255,93,115,.07);border-radius:14px;padding:7px 13px;transition:.15s}
+.cau:hover{background:rgba(255,93,115,.16)}
+.cau:active{transform:scale(.95)}
+.mini-h{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:20px}
+
+.wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wx-card{overflow:hidden}
+.wx-scroll{overflow-x:auto;margin:0 -24px -24px;padding:0 24px 24px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+th{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}
+td{padding:8px 10px;border-bottom:1px solid rgba(139,123,255,.12);color:var(--muted)}
+td b{color:var(--ink);font-weight:600}
+tr.hl td{background:rgba(240,182,78,.07)}
+tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tbody tr:hover td{background:rgba(139,123,255,.07)}
+.wx-note{font-size:.76rem;color:var(--faint);margin-top:18px;max-width:80ch}
+.rx-wide{grid-column:1/-1}
+.signcell{white-space:nowrap}
+
+.ws-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ws-bar{flex:1;min-width:160px;height:8px;border-radius:6px;background:var(--bg1);border:1px solid var(--line2);overflow:hidden}
+.ws-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--magenta));transition:width .5s ease;border-radius:6px}
+.ws-count{font-size:.8rem;color:var(--muted)}
+.ws-saved{font-size:.74rem;color:var(--teal);opacity:0;transition:opacity .4s}
+.ws-saved.show{opacity:1}
+.ws-row{display:grid;grid-template-columns:130px 46px 128px 1fr 1fr 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(139,123,255,.14)}
+.ws-mo{font-weight:600;font-size:.9rem}
+.ws-n{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--gold2);text-align:center;background:rgba(240,182,78,.08);border:1px solid var(--line);border-radius:9px;padding:2px 0}
+.ws-th{font-size:.76rem;color:var(--magenta);font-style:italic;font-family:'Fraunces',serif}
+.ws-row input{width:100%;background:var(--bg1);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:10px 11px;font-family:inherit;font-size:16px;font-weight:400;transition:.2s}
+.ws-row input::placeholder{color:var(--faint);font-size:.85rem}
+.ws-row input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 12px rgba(240,182,78,.18)}
+.ws-head{display:grid;grid-template-columns:130px 46px 128px 1fr 1fr 1fr;gap:10px;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-bottom:8px}
+
+footer{border-top:1px solid var(--line);padding:44px 0 calc(60px + var(--sab));margin-top:30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+.foot-honest{font-size:.88rem;color:var(--muted);max-width:60ch}
+.foot-honest .serif{color:var(--gold2);font-style:italic}
+.foot-links{display:grid;gap:12px;align-content:start;font-size:.88rem}
+.foot-links a{padding:4px 0}
+.foot-meta{margin-top:26px;font-size:.74rem;color:var(--faint)}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translate(-50%,80px);z-index:70;background:var(--bg1);border:1px solid var(--gold);color:var(--ink);font-size:.85rem;font-weight:500;padding:12px 22px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 24px rgba(240,182,78,.25);opacity:0;transition:.35s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+html.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .hero-grid,.cal-layout,.theme-grid,.wx-grid,.foot-grid{grid-template-columns:1fr}
+  .month-strip{grid-template-columns:repeat(4,1fr)}
+  .ws-row,.ws-head{grid-template-columns:90px 40px 1fr}
+  .ws-head span:nth-child(n+4){display:none}
+  html.js .sheet-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(4,6,18,.62);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+  html.js .sheet-scrim.show{opacity:1;pointer-events:auto}
+  html.js .day-panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:56;max-height:82vh;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;
+    border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:none;background:rgba(10,17,40,.97);backdrop-filter:blur(14px);
+    padding:0 18px calc(20px + var(--sab));box-shadow:0 -18px 60px rgba(0,0,0,.65);transform:translateY(105%);transition:transform .38s cubic-bezier(.32,.72,.28,1)}
+  html.js .day-panel.open{transform:translateY(0)}
+  html.js .day-panel.dragging{transition:none}
+  html.js .sheet-head{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:2;background:rgba(10,17,40,.97);padding:12px 0 10px;cursor:grab}
+  .sheet-handle{width:46px;height:5px;border-radius:3px;background:var(--line2)}
+  .sheet-close{position:absolute;right:0;top:8px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);font-size:1rem}
+  html:not(.js) .day-panel{margin-top:18px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  .card{padding:16px}
+  .cal-card{padding:14px}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls .field:last-child{grid-column:1/-1}
+  .month-strip{display:flex;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+  .mchip{min-width:92px;scroll-snap-align:start}
+  .navlinks a{padding:8px 9px;font-size:.8rem}
+  .nav-cta{display:none}
+  .brand{font-size:.95rem}
+  .brand .ed{display:none}
+  .cal-grid,.weekrow{gap:4px}
+  .day{border-radius:9px}
+  .day .dn{font-size:.85rem}
+  .day .zs{font-size:.55rem}
+  .cal-actions .btn{flex:1}
+  .exp-chip{margin-left:0}
+  .moon-card svg{width:140px;height:140px}
+  .hero{padding-top:calc(var(--navh) + var(--sat) + 30px)}
+  html:not(.js) .hero{padding-top:20px}
+  .section{padding:46px 0}
+  .ws-row{grid-template-columns:1fr 44px;gap:8px}
+  .ws-th{grid-column:1/-1}
+  .ws-row input{grid-column:1/-1}
+  .wx-scroll{margin:0 -16px -16px;padding:0 16px 16px}
+  .layers-mini{gap:7px}
+  .lm{padding:9px}
+  .lm .d{display:none}
+  #bootBanner{margin-left:12px;margin-right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none}
+}
+@media print{
+  nav,.aurora,#stars,.cal-actions,.rate-row,.nav-cta,#toast,.sheet-head,.sheet-scrim,#bootBanner{display:none!important}
+  body{background:#fff;color:#111}
+  body::after{display:none}
+  .card{border-color:#ccc;background:#fff;box-shadow:none}
+  .day-panel{position:static;transform:none;max-height:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="sheet-scrim" id="sheetScrim" data-action="close-sheet" aria-hidden="true"></div>
+
+<nav>
+  <a class="brand" href="#top"><em>✦</em> Pocket Astrologer <span class="ed">2027</span></a>
+  <div class="navlinks">
+    <a href="#theme" data-spy="theme">Theme</a>
+    <a href="#calendar" data-spy="calendar">Calendar</a>
+    <a href="#weather" data-spy="weather">Weather</a>
+    <a href="#worksheet" data-spy="worksheet">Worksheet</a>
+  </div>
+  <a class="nav-cta" href="https://thenatalcompass.etsy.com" target="_blank" rel="noopener">Full guide on Etsy ↗</a>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <div id="bootBanner" role="alert">
+      <span class="bb-title">⚠ Preview mode — calculations are paused</span>
+      You are viewing this file in a preview that does not run JavaScript (iOS Files / Quick Look). Everything below is a <b>worked example</b> (May 14 · Taurus · January 2027). For your own live forecast, open this page in a real browser — upload the file to a free static host such as <b>Netlify Drop</b> and open the link in Safari, or open it directly in Safari on a computer. The moment JavaScript runs, this banner disappears and every number recalculates for you.
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero wrap">
+    <div class="hero-grid">
+      <div class="reveal in">
+        <div class="eyebrow">Pocket Astrologer · 2027 Edition · after the guide by Claire</div>
+        <h1>Your month, predicted.<br>The math is on us.</h1>
+        <p class="lede">The guide taught you to assemble a forecast by hand. This page does the assembling: enter your birthday — <b>no year, no birth time, no astrology knowledge</b> — and read your theme, your weather and your personal traffic light for any month of 2027.</p>
+        <div class="card">
+          <h3>Start with your birthday</h3>
+          <div class="sub">The year and the hour are never used — that's the point.</div>
+          <div class="controls">
+            <div class="field"><label for="birthMonth">Birth month</label>
+              <select id="birthMonth">
+                <option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4" selected>May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option>
+              </select></div>
+            <div class="field"><label for="birthDay">Birth day</label>
+              <select id="birthDay">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14" selected>14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option>
+              </select></div>
+            <div class="field"><label for="sunSign">Sun sign</label>
+              <select id="sunSign">
+                <option value="-1" selected>Auto — from birthday</option><option value="0">♈ Aries</option><option value="1">♉ Taurus</option><option value="2">♊ Gemini</option><option value="3">♋ Cancer</option><option value="4">♌ Leo</option><option value="5">♍ Virgo</option><option value="6">♎ Libra</option><option value="7">♏ Scorpio</option><option value="8">♐ Sagittarius</option><option value="9">♑ Capricorn</option><option value="10">♒ Aquarius</option><option value="11">♓ Pisces</option>
+              </select></div>
+          </div>
+          <div class="cusp-note" id="cuspNote">☉ You were born on a cusp — if the auto-detected sign looks wrong, pick your known sign above.</div>
+          <div class="birth-hint">Everything below updates the moment you change a field. Your answers stay in this browser.</div>
+        </div>
+        <div class="layers-mini">
+          <div class="lm"><div class="n">1</div><div class="t">Your Theme</div><div class="d">One number from your birth date — what the month is about.</div></div>
+          <div class="lm"><div class="n">2</div><div class="t">The Weather</div><div class="d">New &amp; Full Moons, Mercury retrograde — when to push, when to pause.</div></div>
+          <div class="lm"><div class="n">3</div><div class="t">Traffic Light</div><div class="d">Your Sun sign × today's Moon sign — green, yellow or red.</div></div>
+        </div>
+      </div>
+      <div class="card moon-card reveal in" style="--d:.15s">
+        <div class="eyebrow" style="margin-bottom:8px">Tonight's sky · live</div>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Current moon phase">
+          <defs>
+            <radialGradient id="moonGrad" cx="42%" cy="38%" r="75%">
+              <stop offset="0%" stop-color="#fff6e0"/><stop offset="55%" stop-color="#f5d78e"/><stop offset="100%" stop-color="#d9a94e"/>
+            </radialGradient>
+            <clipPath id="litClip"><path id="litClipPath" d="M 60 14 A 46 46 0 0 1 60 106 A 20 46 0 0 1 60 14 Z"/></clipPath>
+          </defs>
+          <circle cx="60" cy="60" r="46" fill="#141c3d" stroke="rgba(240,182,78,.35)" stroke-width="1"/>
+          <path id="litPath" d="M 60 14 A 46 46 0 0 1 60 106 A 20 46 0 0 1 60 14 Z" fill="url(#moonGrad)"/>
+          <g clip-path="url(#litClip)" opacity=".16" fill="#8a6a2a">
+            <circle cx="44" cy="46" r="7"/><circle cx="72" cy="70" r="5"/><circle cx="58" cy="84" r="4"/><circle cx="76" cy="42" r="3.4"/><circle cx="38" cy="68" r="3"/>
+          </g>
+        </svg>
+        <div class="moon-info" id="moonInfo">Open in a browser to see tonight's Moon</div>
+        <div class="today-badge tb-yellow" id="todayBadge">Preview mode</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ THEME ============ -->
+  <section class="section" id="theme">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Your theme</h2><span class="tag">Layer 1 · numerology</span></div>
+      <p class="sec-sub reveal">The Personal Year is the season you're in; the Personal Month is what to do inside that season. Same calendar-year method as the printed guide — master numbers reduced, everything stays in 1–9.</p>
+      <div class="theme-grid">
+        <div class="card reveal">
+          <div class="eyebrow">Personal Year · 2027</div>
+          <div class="big-num" id="pyNum">3</div>
+          <div class="theme-name" id="pyName">The Voice</div>
+          <div class="vibe" id="pyVibe">Say it, share it.</div>
+          <div class="doskip">
+            <div class="ds do"><b>DO</b><span id="pyDo">Publish, network, create, celebrate.</span></div>
+            <div class="ds skip"><b>SKIP</b><span id="pySkip">Drama, ten projects at once.</span></div>
+          </div>
+          <div class="question" id="pyQ">“What am I ready to say out loud?”</div>
+          <div class="chain" id="pyChain">5 + 1+4 + 2+0+2+7 = 21 → 3</div>
+        </div>
+        <div class="card reveal" style="--d:.1s">
+          <div class="eyebrow" id="pmTitle">Personal Month · January</div>
+          <div class="big-num" id="pmNum">4</div>
+          <div class="theme-name" id="pmName">The Builder</div>
+          <div class="vibe" id="pmVibe">Boring wins.</div>
+          <div class="doskip">
+            <div class="ds do"><b>DO</b><span id="pmDo">Budget, schedule, repair, build routines.</span></div>
+            <div class="ds skip"><b>SKIP</b><span id="pmSkip">Shortcuts, skipping rest.</span></div>
+          </div>
+          <div class="question" id="pmQ">“What system would make this easier next month?”</div>
+          <div class="chain" id="pmChain">3 + 1 = 4</div>
+        </div>
+        <div class="card reveal" style="--d:.2s">
+          <div class="eyebrow">Your traffic light</div>
+          <h3 id="tlTitle">Sun in Taurus</h3>
+          <div class="sub">Check the Moon's sign against your row — that's your day's color.</div>
+          <div class="tl-label g">Green — Moon in</div>
+          <div class="sign-chips" id="tlGreen"><span class="sign-chip sc-g">♉ Taurus</span><span class="sign-chip sc-g">♋ Cancer</span><span class="sign-chip sc-g">♍ Virgo</span><span class="sign-chip sc-g">♑ Capricorn</span><span class="sign-chip sc-g">♓ Pisces</span></div>
+          <div class="tl-label r">Red — Moon in</div>
+          <div class="sign-chips" id="tlRed"><span class="sign-chip sc-r">♌ Leo</span><span class="sign-chip sc-r">♒ Aquarius</span></div>
+          <div class="tl-note">Moon in any other sign = <b style="color:var(--amber)">yellow</b>. The calendar below already colors every day for you.</div>
+        </div>
+      </div>
+      <div class="mini-h reveal" style="margin-top:26px">Your 2027 at a glance — tap a month</div>
+      <div class="month-strip reveal" id="monthStrip">
+        <button class="mchip active" data-action="chip-month" data-m="0"><div class="mo">Jan</div><div class="nu">4</div><div class="th">The Builder</div></button>
+        <button class="mchip" data-action="chip-month" data-m="1"><div class="mo">Feb</div><div class="nu">5</div><div class="th">The Explorer</div></button>
+        <button class="mchip" data-action="chip-month" data-m="2"><div class="mo">Mar</div><div class="nu">6</div><div class="th">The Heart</div></button>
+        <button class="mchip" data-action="chip-month" data-m="3"><div class="mo">Apr</div><div class="nu">7</div><div class="th">The Sage</div></button>
+        <button class="mchip" data-action="chip-month" data-m="4"><div class="mo">May</div><div class="nu">8</div><div class="th">The Boss</div></button>
+        <button class="mchip" data-action="chip-month" data-m="5"><div class="mo">Jun</div><div class="nu">9</div><div class="th">The Finisher</div></button>
+        <button class="mchip" data-action="chip-month" data-m="6"><div class="mo">Jul</div><div class="nu">1</div><div class="th">The Starter</div></button>
+        <button class="mchip" data-action="chip-month" data-m="7"><div class="mo">Aug</div><div class="nu">2</div><div class="th">The Partner</div></button>
+        <button class="mchip" data-action="chip-month" data-m="8"><div class="mo">Sep</div><div class="nu">3</div><div class="th">The Voice</div></button>
+        <button class="mchip" data-action="chip-month" data-m="9"><div class="mo">Oct</div><div class="nu">4</div><div class="th">The Builder</div></button>
+        <button class="mchip" data-action="chip-month" data-m="10"><div class="mo">Nov</div><div class="nu">5</div><div class="th">The Explorer</div></button>
+        <button class="mchip" data-action="chip-month" data-m="11"><div class="mo">Dec</div><div class="nu">6</div><div class="th">The Heart</div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="section" id="calendar">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Assemble your month</h2><span class="tag">Layers 1 + 2 + 3 combined</span></div>
+      <p class="sec-sub reveal">Every day is colored for your Sun sign, moon events and retrograde bands are marked, and your three power days are suggested. Tap any day for the full verdict — and log how it actually went.</p>
+      <div class="cal-layout">
+        <div class="card cal-card reveal">
+          <div class="cal-toolbar">
+            <button class="icon-btn" data-action="prev-month" aria-label="Previous month">‹</button>
+            <span class="cal-title" id="calTitle">January 2027</span>
+            <button class="icon-btn" data-action="next-month" aria-label="Next month">›</button>
+            <span class="cal-badge" id="calBadge">Theme 4 · The Builder</span>
+            <span class="exp-chip" id="expChip">7-day experiment · 0 logged</span>
+            <button class="btn btn-ghost btn-sm" data-action="reset-log" id="resetLog">Reset log</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot d-g"></i>green · go</span>
+            <span><i class="dot d-y"></i>yellow · steady</span>
+            <span><i class="dot d-r"></i>red · hold</span>
+            <span>● new moon</span><span>○ full moon</span>
+            <span style="color:var(--amber)">▨ retrograde band</span>
+            <span style="color:var(--gold2)">★ power day</span>
+          </div>
+          <div class="weekrow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="cal-grid" id="calGrid">
+            <div class="day blank"></div><div class="day blank"></div><div class="day blank"></div><div class="day blank"></div>
+            <button class="day y" data-action="select-day" data-d="1"><span class="dn">1</span><span class="dg"></span><span class="zs">♎</span></button>
+            <button class="day y" data-action="select-day" data-d="2"><span class="dn">2</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="3"><span class="dn">3</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="4"><span class="dn">4</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="5"><span class="dn">5</span><span class="dg"></span><span class="zs">♐</span></button>
+            <button class="day g" data-action="select-day" data-d="6"><span class="star">★</span><span class="dn">6</span><span class="dg"></span><span class="zs">♑</span></button>
+            <button class="day g sel" data-action="select-day" data-d="7"><span class="star">★</span><span class="dn">7</span><span class="dg">●</span><span class="zs">♑</span></button>
+            <button class="day r" data-action="select-day" data-d="8"><span class="dn">8</span><span class="dg"></span><span class="zs">♒</span></button>
+            <button class="day r" data-action="select-day" data-d="9"><span class="dn">9</span><span class="dg"></span><span class="zs">♒</span></button>
+            <button class="day g" data-action="select-day" data-d="10"><span class="dn">10</span><span class="dg">·</span><span class="zs">♓</span></button>
+            <button class="day g" data-action="select-day" data-d="11"><span class="dn">11</span><span class="dg"></span><span class="zs">♓</span></button>
+            <button class="day g" data-action="select-day" data-d="12"><span class="dn">12</span><span class="dg"></span><span class="zs">♓</span></button>
+            <button class="day y" data-action="select-day" data-d="13"><span class="dn">13</span><span class="dg"></span><span class="zs">♈</span></button>
+            <button class="day y" data-action="select-day" data-d="14"><span class="dn">14</span><span class="dg"></span><span class="zs">♈</span></button>
+            <button class="day g" data-action="select-day" data-d="15"><span class="star">★</span><span class="dn">15</span><span class="dg"></span><span class="zs">♉</span></button>
+            <button class="day g" data-action="select-day" data-d="16"><span class="dn">16</span><span class="dg"></span><span class="zs">♉</span></button>
+            <button class="day y" data-action="select-day" data-d="17"><span class="dn">17</span><span class="dg"></span><span class="zs">♊</span></button>
+            <button class="day y" data-action="select-day" data-d="18"><span class="dn">18</span><span class="dg"></span><span class="zs">♊</span></button>
+            <button class="day g" data-action="select-day" data-d="19"><span class="dn">19</span><span class="dg"></span><span class="zs">♋</span></button>
+            <button class="day g" data-action="select-day" data-d="20"><span class="dn">20</span><span class="dg"></span><span class="zs">♋</span></button>
+            <button class="day r" data-action="select-day" data-d="21"><span class="dn">21</span><span class="dg"></span><span class="zs">♌</span></button>
+            <button class="day r" data-action="select-day" data-d="22"><span class="dn">22</span><span class="dg">○</span><span class="zs">♌</span></button>
+            <button class="day g" data-action="select-day" data-d="23"><span class="dn">23</span><span class="dg"></span><span class="zs">♍</span></button>
+            <button class="day g" data-action="select-day" data-d="24"><span class="dn">24</span><span class="dg"></span><span class="zs">♍</span></button>
+            <button class="day y" data-action="select-day" data-d="25"><span class="dn">25</span><span class="dg"></span><span class="zs">♎</span></button>
+            <button class="day y" data-action="select-day" data-d="26"><span class="dn">26</span><span class="dg"></span><span class="zs">♎</span></button>
+            <button class="day y" data-action="select-day" data-d="27"><span class="dn">27</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="28"><span class="dn">28</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="29"><span class="dn">29</span><span class="dg"></span><span class="zs">♏</span></button>
+            <button class="day y" data-action="select-day" data-d="30"><span class="dn">30</span><span class="dg"></span><span class="zs">♐</span></button>
+            <button class="day y" data-action="select-day" data-d="31"><span class="dn">31</span><span class="dg"></span><span class="zs">♐</span></button>
+          </div>
+          <div class="cal-actions">
+            <button class="btn btn-gold" data-action="copy-plan">Copy my month plan</button>
+            <button class="btn btn-ghost" data-action="download-plan">Download .txt</button>
+          </div>
+          <div class="mini-h">Your 3 power days <button class="btn btn-ghost btn-sm" data-action="reset-power" id="resetPower" style="display:none;margin-left:8px">Back to suggestions</button></div>
+          <div class="power-list" id="powerList">
+            <div class="power-item"><span class="pd">Jan 6</span><span class="pr">clean green day — green for Taurus</span></div>
+            <div class="power-item"><span class="pd">Jan 7</span><span class="pr">New Moon window — green for Taurus</span></div>
+            <div class="power-item"><span class="pd">Jan 15</span><span class="pr">Moon in your sign — green for Taurus</span></div>
+          </div>
+          <div class="mini-h">Handle with care</div>
+          <div class="caution-chips" id="cautionList"><button class="cau" data-action="select-day" data-d="22">Jan 22 ○</button></div>
+        </div>
+        <div class="card day-panel" id="dayPanel">
+          <div class="sheet-head" id="sheetHead">
+            <span class="sheet-handle"></span>
+            <button class="sheet-close" data-action="close-sheet" aria-label="Close day verdict">✕</button>
+          </div>
+          <div id="dayBody" aria-live="polite">
+            <div class="eyebrow">Day verdict</div>
+            <div class="dp-date">January 7, 2027</div>
+            <span class="dp-pill tb-green">green · Trine — natural flow</span>
+            <div class="dp-rows">
+              <div class="dp-row"><span class="ic">☾</span><span>Moon in <b>♑ Capricorn</b></span></div>
+              <div class="dp-row"><span class="ic">●</span><span><b>New Moon</b> in Capricorn today</span></div>
+            </div>
+            <div class="verdict"><p class="v-good">● Power window: New Moon energy on your green day — plant and start.</p><p>Month theme — <b>The Builder</b>: Budget, schedule, repair, build routines.</p></div>
+            <div class="rate-hint">Open in a browser to set power days and log the 7-day experiment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEATHER ============ -->
+  <section class="section" id="weather">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>The weather of 2027</h2><span class="tag">Layer 2 · computed live</span></div>
+      <p class="sec-sub reveal">The same tables the printed guide asks you to fill in — computed astronomically right here. Rows in your selected month are highlighted. 2027 carries <b>13 New Moons</b>: August has two.</p>
+      <div class="wx-grid">
+        <div class="card wx-card reveal">
+          <h3>● New Moons 2027</h3>
+          <div class="sub">Plant &amp; start within 2 days after. A New Moon in a red sign for you → postpone the start by 2 days.</div>
+          <div class="wx-scroll"><table><thead><tr><th>#</th><th>Date (UTC)</th><th>Sign</th><th>Window ends</th></tr></thead><tbody id="nmTable"><tr><td colspan="4">13 New Moons are computed the moment this page runs in a browser — including the rare double New Moon of August 2027.</td></tr></tbody></table></div>
+        </div>
+        <div class="card wx-card reveal" style="--d:.1s">
+          <h3>○ Full Moons 2027</h3>
+          <div class="sub">Results, emotions, release — finish and publish, don't launch.</div>
+          <div class="wx-scroll"><table><thead><tr><th>#</th><th>Date (UTC)</th><th>Sign</th><th>Peak window</th></tr></thead><tbody id="fmTable"><tr><td colspan="4">12 Full Moons with signs and peak windows are computed live in your browser.</td></tr></tbody></table></div>
+        </div>
+        <div class="card wx-card rx-wide reveal" style="--d:.15s">
+          <h3>▨ Mercury retrograde windows 2027</h3>
+          <div class="sub">Shade the whole band including shadows: re-do, review, repair. Avoid signing, big purchases and new tech. If you must sign — read every line twice.</div>
+          <div class="wx-scroll"><table><thead><tr><th>#</th><th>Shadow begins</th><th>Retrograde begins</th><th>Retrograde ends</th><th>Shadow ends</th><th>Sign(s)</th></tr></thead><tbody id="rxTable"><tr><td colspan="6">3 retrograde windows with full shadow periods are computed live from planetary theory in your browser.</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <p class="wx-note reveal">Times are computed in UTC (Meeus lunar theory + truncated VSOP87 for Mercury) and shown at midday for sign lookups. Near midnight your local date can differ by a day; “→” in the calendar marks a day when the Moon changes sign. Simple beats perfect — this is Sun-sign level timing, broad strokes, not surgery.</p>
+    </div>
+  </section>
+
+  <!-- ============ WORKSHEET ============ -->
+  <section class="section" id="worksheet">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Your 2027 worksheet</h2><span class="tag">One intention · one action · one skip</span></div>
+      <p class="sec-sub reveal">Themes are filled in for you. Add one intention, one action and one thing to skip per month — Layer 1 is a theme, not a to-do list. Saved automatically in this browser.</p>
+      <div class="card reveal">
+        <div class="ws-top">
+          <span class="ws-count" id="wsCount">0 / 12 months planned</span>
+          <div class="ws-bar"><i id="wsBar"></i></div>
+          <span class="ws-saved" id="wsSaved">✓ saved</span>
+        </div>
+        <div class="ws-head"><span>Month</span><span>#</span><span>Theme</span><span>One intention</span><span>One action</span><span>One skip</span></div>
+        <div id="wsBody">
+          <div class="ws-row"><span class="ws-mo">January</span><span class="ws-n">4</span><span class="ws-th">The Builder</span><input data-m="0" data-f="i" placeholder="One intention…"><input data-m="0" data-f="a" placeholder="One action…"><input data-m="0" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">February</span><span class="ws-n">5</span><span class="ws-th">The Explorer</span><input data-m="1" data-f="i" placeholder="One intention…"><input data-m="1" data-f="a" placeholder="One action…"><input data-m="1" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">March</span><span class="ws-n">6</span><span class="ws-th">The Heart</span><input data-m="2" data-f="i" placeholder="One intention…"><input data-m="2" data-f="a" placeholder="One action…"><input data-m="2" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">April</span><span class="ws-n">7</span><span class="ws-th">The Sage</span><input data-m="3" data-f="i" placeholder="One intention…"><input data-m="3" data-f="a" placeholder="One action…"><input data-m="3" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">May</span><span class="ws-n">8</span><span class="ws-th">The Boss</span><input data-m="4" data-f="i" placeholder="One intention…"><input data-m="4" data-f="a" placeholder="One action…"><input data-m="4" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">June</span><span class="ws-n">9</span><span class="ws-th">The Finisher</span><input data-m="5" data-f="i" placeholder="One intention…"><input data-m="5" data-f="a" placeholder="One action…"><input data-m="5" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">July</span><span class="ws-n">1</span><span class="ws-th">The Starter</span><input data-m="6" data-f="i" placeholder="One intention…"><input data-m="6" data-f="a" placeholder="One action…"><input data-m="6" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">August</span><span class="ws-n">2</span><span class="ws-th">The Partner</span><input data-m="7" data-f="i" placeholder="One intention…"><input data-m="7" data-f="a" placeholder="One action…"><input data-m="7" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">September</span><span class="ws-n">3</span><span class="ws-th">The Voice</span><input data-m="8" data-f="i" placeholder="One intention…"><input data-m="8" data-f="a" placeholder="One action…"><input data-m="8" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">October</span><span class="ws-n">4</span><span class="ws-th">The Builder</span><input data-m="9" data-f="i" placeholder="One intention…"><input data-m="9" data-f="a" placeholder="One action…"><input data-m="9" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">November</span><span class="ws-n">5</span><span class="ws-th">The Explorer</span><input data-m="10" data-f="i" placeholder="One intention…"><input data-m="10" data-f="a" placeholder="One action…"><input data-m="10" data-f="s" placeholder="One skip…"></div>
+          <div class="ws-row"><span class="ws-mo">December</span><span class="ws-n">6</span><span class="ws-th">The Heart</span><input data-m="11" data-f="i" placeholder="One intention…"><input data-m="11" data-f="a" placeholder="One action…"><input data-m="11" data-f="s" placeholder="One skip…"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-honest reveal">
+      <p class="serif" style="font-size:1.05rem;margin-bottom:10px">What this system is — the honest page.</p>
+      <p>This is real traditional timing — lunar rhythm, sign relationships, numerology — simplified to phone lookups. A full-precision forecast uses your entire birth chart and exact birth time: every transit checked by hand, day by day. That is what Claire does in the <b>Personalized Astrology Calendar 2027</b> — same plain English, ~365 days built just for you.</p>
+    </div>
+    <div class="foot-links reveal" style="--d:.1s">
+      <a href="https://thenatalcompass.etsy.com" target="_blank" rel="noopener">✦ TheNatalCompass on Etsy</a>
+      <a href="https://thenatalcompass.etsy.com" target="_blank" rel="noopener">Personalized Astrology Calendar 2027 →</a>
+      <a href="https://thenatalcompass.etsy.com" target="_blank" rel="noopener">Destiny Matrix Reading →</a>
+      <a href="https://thenatalcompass.etsy.com" target="_blank" rel="noopener">Birth Chart Book for Beginners →</a>
+    </div>
+  </div>
+  <div class="wrap foot-meta">Written by Claire, a real astrologer · Built from the Pocket Astrologer 2027 guide · For reflection and entertainment — not medical, legal or financial advice. · © 2026 TheNatalCompass</div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+(function(){
+try{
+/* ================= utils ================= */
+const RAD=Math.PI/180, DAYMS=86400000;
+const norm=x=>((x%360)+360)%360;
+const wrap180=x=>{x=norm(x);return x>180?x-360:x;};
+const jdOf=ms=>ms/DAYMS+2440587.5;
+const msOf=jd=>(jd-2440587.5)*DAYMS;
+const $=id=>document.getElementById(id);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MO3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const GLYPH=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g=>g+'\uFE0E');
+const MDAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
+const fmtD=jd=>new Date(msOf(jd)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const keyOf=jd=>{const d=new Date(msOf(jd));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');};
+const digits=n=>String(n).split('').map(Number);
+const reduceChain=n=>{const s=[n];while(n>9){n=digits(n).reduce((a,b)=>a+b,0);s.push(n);}return s;};
+
+/* ================= astronomy ================= */
+function sunLon(jd){
+  const T=(jd-2451545)/36525;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T;
+  const M=357.52911+35999.05029*T-0.0001537*T*T;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*RAD)+(0.019993-0.000101*T)*Math.sin(2*M*RAD)+0.000289*Math.sin(3*M*RAD);
+  return norm(L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*RAD));
+}
+function moonLon(jd){
+  const T=(jd-2451545)/36525,T2=T*T,T3=T2*T,T4=T3*T;
+  const Lp=218.3164477+481267.88123421*T-0.0015786*T2+T3/538841-T4/65194000;
+  const D=297.8501921+445267.1114034*T-0.0018819*T2+T3/545868-T4/113065000;
+  const M=357.5291092+35999.0502909*T-0.0001536*T2+T3/24490000;
+  const Mp=134.9633964+477198.8675055*T+0.0087414*T2+T3/69699-T4/14712000;
+  const F=93.2720950+483202.0175233*T-0.0036539*T2-T3/3526000+T4/863310000;
+  const E=1-0.002516*T-0.0000074*T2;
+  const t=[[6288774,Mp,0],[1274027,2*D-Mp,0],[658314,2*D,0],[213618,2*Mp,0],[-185116,M,1],[-114332,2*F,0],
+  [58793,2*D-2*Mp,0],[57066,2*D-M-Mp,1],[53322,2*D+Mp,0],[45758,2*D-M,1],[-40923,M-Mp,1],[-34720,D,0],
+  [-30383,M+Mp,1],[15327,2*D-2*F,0],[-12528,Mp+2*F,0],[10980,Mp-2*F,0],[10675,4*D-Mp,0],[10034,3*Mp,0],
+  [8548,4*D-2*Mp,0],[-7888,2*D+M-Mp,1],[-6766,2*D+M,1],[-5163,D-Mp,0],[4987,D+M,1],[4036,2*D-M+Mp,1],
+  [3994,2*D+2*Mp,0],[3861,4*D,0],[3665,2*D-3*Mp,0]];
+  let s=0;for(const[a,arg,e]of t)s+=a*(e?E:1)*Math.sin(norm(arg)*RAD);
+  return norm(Lp+s/1e6);
+}
+function phaseJDE(k,full){
+  const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
+  let jde=2451550.09766+29.530588861*k+0.00015437*T2-0.000000150*T3+0.00000000073*T4;
+  const E=1-0.002516*T-0.0000074*T2;
+  const M=norm(2.5534+29.10535670*k-0.0000014*T2-0.00000011*T3);
+  const Mp=norm(201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4);
+  const F=norm(160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4);
+  const Om=norm(124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3);
+  const A={M,Mp,F,Om,'2M':2*M,'2Mp':2*Mp,'3Mp':3*Mp,'4Mp':4*Mp,'3M':3*M,'2F':2*F,
+  'Mp-M':Mp-M,'Mp+M':Mp+M,'Mp-2F':Mp-2*F,'Mp+2F':Mp+2*F,'2Mp+M':2*Mp+M,'2Mp-M':2*Mp-M,
+  'M+2F':M+2*F,'M-2F':M-2*F,'Mp+2M':Mp+2*M,'2Mp-2F':2*Mp-2*F,'Mp+M-2F':Mp+M-2*F,'2Mp+2F':2*Mp+2*F,
+  'Mp+M+2F':Mp+M+2*F,'Mp-M+2F':Mp-M+2*F,'Mp-M-2F':Mp-M-2*F,'3Mp+M':3*Mp+M};
+  const cn=[[-0.40720,'Mp',0],[0.17241,'M',1],[0.01608,'2Mp',0],[0.01039,'2F',0],[0.00739,'Mp-M',1],
+  [-0.00514,'Mp+M',1],[0.00208,'2M',2],[-0.00111,'Mp-2F',0],[-0.00057,'Mp+2F',0],[0.00056,'2Mp+M',1],
+  [-0.00042,'3Mp',0],[0.00042,'M+2F',1],[0.00038,'M-2F',1],[-0.00024,'2Mp-M',1],[-0.00017,'Om',0],
+  [-0.00007,'Mp+2M',0],[0.00004,'2Mp-2F',0],[0.00004,'3M',0],[0.00003,'Mp+M-2F',0],[0.00003,'2Mp+2F',0],
+  [-0.00003,'Mp+M+2F',0],[0.00003,'Mp-M+2F',0],[-0.00002,'Mp-M-2F',0],[-0.00002,'3Mp+M',0],[0.00002,'4Mp',0]];
+  const cf=[[-0.40614,'Mp',0],[0.17302,'M',1],[0.01614,'2Mp',0],[0.01043,'2F',0],[0.00734,'Mp-M',1],
+  [-0.00515,'Mp+M',1],[0.00209,'2M',2],[-0.00111,'Mp-2F',0],[-0.00057,'Mp+2F',0],[0.00056,'2Mp+M',1],
+  [-0.00042,'3Mp',0],[0.00042,'M+2F',1],[0.00038,'M-2F',1],[-0.00024,'2Mp-M',1],[-0.00017,'Om',0],
+  [-0.00007,'Mp+2M',0],[0.00004,'2Mp-2F',0],[0.00004,'3M',0],[0.00003,'Mp+M-2F',0],[0.00003,'2Mp+2F',0],
+  [-0.00003,'Mp+M+2F',0],[0.00003,'Mp-M+2F',0],[-0.00002,'Mp-M-2F',0],[-0.00002,'3Mp+M',0],[0.00002,'4Mp',0]];
+  for(const[c,a,e]of(full?cf:cn))jde+=c*Math.pow(E,e)*Math.sin(norm(A[a])*RAD);
+  return jde;
+}
+const EL=[
+[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98]],
+[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42]],
+[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42]],
+[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15]],
+[[114,3.142,0],[8,4.13,6283.08]],
+[[1,3.14,0]]];
+const ER=[
+[[100013989,0,0],[1670700,3.0984635,6283.07585],[13956,3.05525,12566.1517],[3084,5.1985,77713.7715],[1628,1.1739,5753.3849],[1576,2.8469,7860.4194],[925,5.453,11506.77],[542,4.564,3930.21],[472,3.661,5884.927],[346,0.964,5507.553],[329,5.9,5223.694],[307,0.299,5573.143],[243,4.273,11790.629],[212,5.847,1577.344],[186,5.022,10977.079],[175,3.012,18849.228],[110,5.055,5486.778],[98,0.89,6069.78],[86,5.69,15720.84],[86,1.27,161000.69],[65,0.27,17260.15],[63,0.92,529.69],[57,2.01,83996.85],[56,5.24,71430.7],[49,3.25,2544.31],[47,2.58,775.52],[45,5.54,9437.76],[43,6.01,6275.96],[39,5.36,4694],[38,2.39,8827.39]],
+[[103019,1.10749,6283.07585],[1721,1.0644,12566.1517],[702,3.142,0],[32,1.02,18849.23],[31,2.84,5507.55],[25,1.32,5223.69],[18,1.42,1577.34],[10,5.91,10977.08],[9,1.42,6275.96],[9,0.27,5486.78]],
+[[4359,5.7846,6283.0758],[124,5.579,12566.152],[12,3.14,0],[9,3.63,77713.77],[6,1.87,5573.14],[3,5.47,6286.6]],
+[[145,4.273,6283.076],[7,3.92,12566.15]],
+[[4,2.56,6283.08]]];
+const ML=[
+[[440250710,0,0],[40989415,1.48302034,26087.9031416],[5046294,4.4778549,52175.806283],[855347,1.165203,78263.709425],[165590,4.119692,104351.612566],[34562,0.77931,130439.51571],[7583,3.7135,156527.4188],[3560,1.512,1109.3786],[1803,4.1033,5661.332],[1726,0.3583,182615.322],[1590,2.9951,25028.5212],[1365,4.5992,27197.2817],[1017,0.8803,31749.2352],[714,1.541,24978.525],[644,5.303,21535.95],[451,6.05,51116.424],[404,3.282,208703.225],[352,5.242,20426.571],[343,5.765,955.6],[339,5.863,25558.212],[325,1.337,53285.185],[273,2.495,529.691],[264,3.917,57837.138],[260,0.987,4551.953],[239,0.113,1059.382],[235,0.267,11322.664],[217,0.66,13521.751],[209,2.092,47623.853],[183,2.629,27043.503],[182,2.434,25661.305],[176,4.536,51066.428],[164,2.187,26147.899]],
+[[2608814706223,0,0],[1126008,6.2170397,26087.9031416],[303471,3.055655,52175.806283],[80538,6.10455,78263.70942],[21245,2.83532,104351.61257],[5592,5.8268,130439.5157],[1472,2.5185,156527.4188],[388,5.48,182615.322],[352,3.052,1109.379],[103,2.149,208703.225],[94,6.12,27197.28],[91,0,24978.52],[52,5.62,5661.33],[44,4.57,25028.52],[28,3.04,51066.43],[27,5.09,25661.3]],
+[[53050,0,0],[16904,4.69072,26087.90314],[7397,1.3474,52175.8063],[3018,4.4564,78263.7094],[1107,1.2623,104351.6126],[378,4.32,130439.516],[123,1.069,156527.419],[39,4.08,182615.32],[15,4.63,1109.38],[12,0.79,208703.23]],
+[[188,0.035,52175.806],[142,3.125,26087.903],[97,3,78263.71],[44,6.02,104351.61],[35,0,0],[18,2.78,130439.52],[7,5.82,156527.42],[3,2.57,182615.32]],
+[[114,3.142,0],[3,2.03,26087.9],[2,1.42,78263.71],[2,4.5,52175.81]]];
+const MB=[
+[[11737529,1.98357499,26087.9031416],[2388077,5.0373896,52175.806283],[1222839,3.1415927,0],[543252,1.796444,78263.709425],[129779,4.830081,104351.612566],[31867,1.58088,130439.51571],[7963,4.6097,156527.4188],[2014,1.3532,182615.322],[514,4.378,208703.225],[209,2.02,24978.525],[208,4.918,27197.282],[128,1.12,1109.379],[121,1.813,53285.185],[110,5.329,25028.521]],
+[[429151,3.501698,26087.903142],[146234,3.141593,0],[22675,0.01515,52175.80628],[10895,0.4854,78263.70942],[6353,3.4294,104351.6126],[2495,0.1605,130439.5157],[860,3.185,156527.419]],
+[[11831,4.79066,26087.90314],[1914,0,0],[1045,5.647,52175.806],[266,0.985,78263.709],[170,4.754,104351.613]],
+[[235,0.354,26087.903],[161,0,0],[19,4.36,52175.81]]];
+const MR=[
+[[39528272,0,0],[7834132,6.1923372,26087.9031416],[795526,2.959897,52175.806283],[121282,6.010642,78263.709425],[21922,2.7782,104351.61257],[4354,5.8289,130439.5157],[918,2.597,156527.419],[290,1.424,25028.521],[260,3.028,27197.282],[202,5.647,182615.322],[201,5.592,31749.235],[142,6.253,24978.525],[100,3.734,21535.95],[77,3.67,20426.571],[63,4.293,25558.212]],
+[[217348,4.656172,26087.903142],[44142,1.42386,52175.80628],[10094,4.47466,78263.70942],[2433,1.2423,104351.6126],[1624,0,0],[604,4.293,130439.516],[153,1.061,156527.419],[39,4.11,182615.32]],
+[[3118,3.0823,26087.9031],[1245,6.1518,52175.8063],[425,2.926,78263.709],[136,5.98,104351.613],[42,2.75,130439.516]],
+[[33,1.68,26087.9],[24,4.63,52175.81],[12,1.39,78263.71]]];
+function serEval(terms,t){let s=0;for(const[A,B,C]of terms)s+=A*Math.cos(B+C*t);return s*1e-8;}
+function poly(series,t){let s=0,p=1;for(const terms of series){s+=serEval(terms,t)*p;p*=t;}return s;}
+function helio(L,B,R,t){
+  const l=poly(L,t),b=B?poly(B,t):0,r=poly(R,t);
+  return{x:r*Math.cos(b)*Math.cos(l),y:r*Math.cos(b)*Math.sin(l),z:r*Math.sin(b)};
+}
+function mercLon(jd){
+  const t=(jd-2451545)/365250;
+  const me=helio(ML,MB,MR,t),ea=helio(EL,null,ER,t);
+  return norm(Math.atan2(me.y-ea.y,me.x-ea.x)/RAD);
+}
+function mercSpeed(t){return wrap180(mercLon(t+0.02)-mercLon(t-0.02))/0.04;}
+function bisect(f,a,b){let fa=f(a);for(let i=0;i<44;i++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0){b=m;}else{a=m;fa=fm;}}return(a+b)/2;}
+function computeRetros(jd0,jd1){
+  const a=jdOf(Date.UTC(2026,10,1)),b=jdOf(Date.UTC(2028,2,1)),step=0.25;
+  const stations=[];let prevT=a,prevS=mercSpeed(a);
+  for(let t=a+step;t<=b;t+=step){
+    const s=mercSpeed(t);
+    if(prevS>0&&s<=0)stations.push({t:bisect(mercSpeed,prevT,t),type:'R'});
+    if(prevS<0&&s>=0)stations.push({t:bisect(mercSpeed,prevT,t),type:'D'});
+    prevT=t;prevS=s;
+  }
+  const out=[];
+  for(let i=0;i<stations.length-1;i++){
+    if(stations[i].type!=='R'||stations[i+1].type!=='D')continue;
+    const sR=stations[i].t,sD=stations[i+1].t;
+    if(sR>=jd1||sD<=jd0)continue;
+    const lamR=mercLon(sR),lamD=mercLon(sD);
+    const dRD=wrap180(lamD-lamR);
+    const f=t=>wrap180(mercLon(t)-lamR)-dRD;
+    let t0=sR,found=false;
+    for(let k=1;k<=240;k++){const t=sR-k*0.5;if(f(t)<=0){t0=bisect(f,t,t+0.5);found=true;break;}}
+    const g=t=>wrap180(mercLon(t)-lamD)-wrap180(lamR-lamD);
+    let t1=sD;
+    for(let k=1;k<=240;k++){const t=sD+k*0.5;if(g(t)>=0){t1=bisect(g,t-0.5,t);break;}}
+    out.push({start:sR,end:sD,shadowStart:found?t0:sR-20,shadowEnd:t1,
+      signStart:Math.floor(lamR/30)%12,signEnd:Math.floor(lamD/30)%12});
+  }
+  return out;
+}
+const JD0=jdOf(Date.UTC(2027,0,1)),JD1=jdOf(Date.UTC(2028,0,1));
+const EPH={nm:[],fm:[],rx:[],days:[]};
+for(let k=332;k<=348;k++){
+  const jn=phaseJDE(k,false);if(jn>=JD0&&jn<JD1)EPH.nm.push({jd:jn,sign:Math.floor(moonLon(jn)/30)%12,key:keyOf(jn),m:new Date(msOf(jn)).getUTCMonth()});
+  const jf=phaseJDE(k+0.5,true);if(jf>=JD0&&jf<JD1)EPH.fm.push({jd:jf,sign:Math.floor(moonLon(jf)/30)%12,key:keyOf(jf),m:new Date(msOf(jf)).getUTCMonth()});
+}
+EPH.rx=computeRetros(JD0,JD1);
+for(let d=0;d<365;d++){
+  const noon=JD0+0.5+d,date=new Date(msOf(noon));
+  const ms=Math.floor(moonLon(noon)/30)%12;
+  const s0=Math.floor(moonLon(noon-0.5)/30)%12,s24=Math.floor(moonLon(noon+0.5)/30)%12;
+  const key=keyOf(noon);
+  let ev=null;
+  if(EPH.nm.some(p=>p.key===key))ev='new';
+  if(EPH.fm.some(p=>p.key===key))ev='full';
+  let retro=null,station=null;
+  for(const r of EPH.rx){
+    if(noon>=r.start&&noon<=r.end)retro='core';
+    else if(noon>=r.shadowStart&&noon<=r.shadowEnd)retro=retro||'shadow';
+    if(keyOf(r.start)===key)station='R';
+    if(keyOf(r.end)===key)station='D';
+  }
+  const nmWin=EPH.nm.some(p=>noon>=p.jd&&noon<=p.jd+2);
+  EPH.days.push({d:date.getUTCDate(),m:date.getUTCMonth(),noon,key,ms,ingress:s0!==s24?{from:s0,to:s24}:null,ev,retro,station,nmWin});
+}
+
+/* ================= guide data ================= */
+const THEMES=[
+{name:'The Starter',vibe:'Begin, don\u2019t perfect.',do:'Launch, apply, ask, plant the first seed.',skip:'Waiting for permission, copying others\u2019 plans.',q:'What can I start before I feel ready?'},
+{name:'The Partner',vibe:'Slow is smooth.',do:'Negotiate, listen, help, fix details.',skip:'Forcing, rushing, going solo.',q:'Where does listening get me further than pushing?'},
+{name:'The Voice',vibe:'Say it, share it.',do:'Publish, network, create, celebrate.',skip:'Drama, ten projects at once.',q:'What am I ready to say out loud?'},
+{name:'The Builder',vibe:'Boring wins.',do:'Budget, schedule, repair, build routines.',skip:'Shortcuts, skipping rest.',q:'What system would make this easier next month?'},
+{name:'The Explorer',vibe:'Expect a plot twist.',do:'Travel, test, pivot, say yes to new.',skip:'Clinging, impulsive long contracts.',q:'What would I try if I didn\u2019t need certainty?'},
+{name:'The Heart',vibe:'People come first.',do:'Nurture, host, reconcile, commit.',skip:'Carrying everyone\u2019s load, self-neglect.',q:'Who needs my presence, not my performance?'},
+{name:'The Sage',vibe:'Go quiet for answers.',do:'Study, plan, rest, research.',skip:'Big launches, forced socializing.',q:'What answer arrives when I stop broadcasting?'},
+{name:'The Boss',vibe:'Results and money.',do:'Ask for the raise, close deals, set prices.',skip:'Power fights, status spending.',q:'Where am I ready to ask for what this is worth?'},
+{name:'The Finisher',vibe:'Close doors so new ones open.',do:'Finish, declutter, forgive, release.',skip:'Major new starts, hoarding.',q:'What am I ready to complete so 2028 has room?'}];
+const ASPECT={0:['green','Conjunction — same wavelength'],1:['yellow','Semi-sextile — neutral'],2:['green','Sextile — an opening'],3:['red','Square — friction'],4:['green','Trine — natural flow'],5:['yellow','Quincunx — adjust'],6:['yellow','Opposition — tension & results'],7:['yellow','Quincunx — adjust'],8:['green','Trine — natural flow'],9:['red','Square — friction'],10:['green','Sextile — an opening'],11:['yellow','Semi-sextile — neutral']};
+const relation=(sun,moon)=>ASPECT[(moon-sun+12)%12];
+
+/* ================= state ================= */
+const DEF={bm:4,bd:14,sun:-1,month:0,sel:7,overrides:{},ratings:{},ws:{}};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('pa2027')||'{}'));}catch(e){S=Object.assign({},DEF);}
+const save=()=>{try{localStorage.setItem('pa2027',JSON.stringify(S));}catch(e){}};
+
+function sunInfo(){
+  const lon=sunLon(jdOf(Date.UTC(2027,S.bm,S.bd,12)));
+  const idx=Math.floor(lon/30)%12;
+  const dist=Math.min(lon%30,30-lon%30);
+  return{idx:S.sun>=0?S.sun:idx,auto:idx,cusp:dist<0.3&&S.sun<0};
+}
+function pyCalc(){
+  const m=S.bm+1,parts=[digits(m).join('+'),digits(S.bd).join('+'),'2+0+2+7'];
+  const sum=digits(m).concat(digits(S.bd),[2,0,2,7]).reduce((a,b)=>a+b,0);
+  const ch=reduceChain(sum);
+  return{py:ch[ch.length-1],text:parts.join(' + ')+' = '+ch.join(' \u2192 ')};
+}
+function pmCalc(m){
+  const{py}=pyCalc(),sum=py+(m+1),ch=reduceChain(sum);
+  return{pm:ch[ch.length-1],text:py+' + '+(m+1)+' = '+ch.join(' \u2192 ')};
+}
+const dayColor=day=>relation(sunInfo().idx,day.ms)[0];
+function monthDays(m){return EPH.days.filter(x=>x.m===m);}
+function powerDays(m){
+  const ov=S.overrides[m];
+  if(ov&&ov.length)return{days:ov.slice().sort((a,b)=>a-b),auto:false};
+  const cand=monthDays(m).filter(d=>dayColor(d)==='green').map(d=>{
+    let sc=0,why=[];
+    if(d.nmWin){sc+=3;why.push('New Moon window');}
+    if(!d.retro){sc+=2;}
+    if(d.ms===sunInfo().idx){sc+=1;why.push('Moon in your sign');}
+    if(d.ev==='full')sc-=2;
+    return{d,sc,why:why.length?why.join(' · '):'clean green day'};
+  }).sort((a,b)=>b.sc-a.sc||a.d.d-b.d.d).slice(0,3);
+  return{days:cand.map(c=>c.d.d),auto:true,meta:cand};
+}
+function cautionDays(m){return monthDays(m).filter(d=>dayColor(d)==='red'&&(d.retro==='core'||d.ev==='full'));}
+
+/* ================= bottom sheet ================= */
+const mqMobile=window.matchMedia('(max-width:1024px)');
+const panel=$('dayPanel'),scrim=$('sheetScrim'),sheetHead=$('sheetHead');
+let sheetOpen=false;
+function openSheet(){
+  if(!mqMobile.matches)return;
+  sheetOpen=true;
+  panel.classList.add('open');
+  scrim.classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  sheetOpen=false;
+  panel.classList.remove('open');
+  panel.classList.remove('dragging');
+  panel.style.transform='';
+  scrim.classList.remove('show');
+  document.body.style.overflow='';
+}
+scrim.addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeSheet();});
+const onMq=()=>{if(!mqMobile.matches)closeSheet();};
+if(mqMobile.addEventListener)mqMobile.addEventListener('change',onMq);else mqMobile.addListener(onMq);
+let dragY=null,dragDy=0;
+sheetHead.addEventListener('touchstart',e=>{if(!sheetOpen)return;dragY=e.touches[0].clientY;dragDy=0;panel.classList.add('dragging');},{passive:true});
+sheetHead.addEventListener('touchmove',e=>{if(dragY===null)return;dragDy=Math.max(0,e.touches[0].clientY-dragY);panel.style.transform='translateY('+dragDy+'px)';e.preventDefault();},{passive:false});
+sheetHead.addEventListener('touchend',()=>{if(dragY===null)return;panel.classList.remove('dragging');panel.style.transform='';if(dragDy>90)closeSheet();dragY=null;});
+
+/* ================= render ================= */
+function buildSelects(){
+  const bm=$('birthMonth');bm.value=S.bm;
+  rebuildDays();
+  $('sunSign').value=S.sun;
+}
+function rebuildDays(){
+  const bd=$('birthDay'),n=MDAYS[S.bm];
+  bd.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+  if(S.bd>n)S.bd=n;bd.value=S.bd;
+}
+function fillTheme(prefix,num,text){
+  const t=THEMES[num-1];
+  $(prefix+'Num').textContent=num;$(prefix+'Name').textContent=t.name;$(prefix+'Vibe').textContent=t.vibe;
+  $(prefix+'Do').textContent=t.do;$(prefix+'Skip').textContent=t.skip;$(prefix+'Q').textContent='\u201C'+t.q+'\u201D';
+  $(prefix+'Chain').textContent=text;
+}
+function renderTheme(){
+  const{py,text}=pyCalc();fillTheme('py',py,text);
+  const pm=pmCalc(S.month);fillTheme('pm',pm.pm,pm.text);
+  $('pmTitle').textContent='Personal Month · '+MONTHS[S.month];
+  const si=sunInfo();
+  $('cuspNote').classList.toggle('show',si.cusp);
+  $('tlTitle').textContent='Sun in '+SIGNS[si.idx];
+  const g=[],r=[];
+  for(let i=0;i<12;i++){const c=relation(si.idx,i)[0];if(c==='green')g.push(i);if(c==='red')r.push(i);}
+  $('tlGreen').innerHTML=g.map(i=>`<span class="sign-chip sc-g">${GLYPH[i]} ${SIGNS[i]}</span>`).join('');
+  $('tlRed').innerHTML=r.map(i=>`<span class="sign-chip sc-r">${GLYPH[i]} ${SIGNS[i]}</span>`).join('');
+  $('monthStrip').innerHTML=MONTHS.map((m,i)=>{
+    const p=pmCalc(i).pm;
+    return`<button class="mchip${i===S.month?' active':''}" data-action="chip-month" data-m="${i}"><div class="mo">${MO3[i]}</div><div class="nu">${p}</div><div class="th">${THEMES[p-1].name}</div></button>`;
+  }).join('');
+}
+function renderMoonWidget(){
+  const jd=jdOf(Date.now());
+  const ml=moonLon(jd),sl=sunLon(jd),e=norm(ml-sl);
+  const illum=Math.round((1-Math.cos(e*RAD))/2*100);
+  const ms=Math.floor(ml/30)%12;
+  const names=['New Moon','Waxing crescent','First quarter','Waxing gibbous','Full Moon','Waning gibbous','Last quarter','Waning crescent'];
+  const ph=names[Math.floor(((e+22.5)%360)/45)];
+  const cx=60,cy=60,r=46,rx=Math.max(0.01,r*Math.abs(Math.cos(e*RAD)));
+  let d;
+  if(e<180)d=`M ${cx} ${cy-r} A ${r} ${r} 0 0 1 ${cx} ${cy+r} A ${rx} ${r} 0 0 ${e<90?0:1} ${cx} ${cy-r} Z`;
+  else d=`M ${cx} ${cy-r} A ${r} ${r} 0 0 0 ${cx} ${cy+r} A ${rx} ${r} 0 0 ${e>270?1:0} ${cx} ${cy-r} Z`;
+  $('litPath').setAttribute('d',d);$('litClipPath').setAttribute('d',d);
+  $('moonInfo').innerHTML=`Moon in <b>${GLYPH[ms]} ${SIGNS[ms]}</b> · <b>${illum}%</b> lit · ${ph}`;
+  const c=relation(sunInfo().idx,ms)[0];
+  const tb=$('todayBadge');tb.className='today-badge tb-'+c;
+  tb.textContent='Today is a '+c.toUpperCase()+' day for you';
+}
+function renderCalendar(){
+  const m=S.month,days=monthDays(m),pm=pmCalc(m).pm;
+  $('calTitle').textContent=MONTHS[m]+' 2027';
+  $('calBadge').textContent='Theme '+pm+' · '+THEMES[pm-1].name;
+  const first=(new Date(Date.UTC(2027,m,1)).getUTCDay()+6)%7;
+  const pw=powerDays(m),pset=new Set(pw.days);
+  let html='';
+  for(let i=0;i<first;i++)html+='<div class="day blank"></div>';
+  for(const d of days){
+    const c=dayColor(d);
+    const glyph=d.ev==='new'?'●':d.ev==='full'?'○':(d.nmWin?'·':'');
+    html+=`<button class="day ${c}${d.retro?' retro':''}${d.d===S.sel?' sel':''}" data-action="select-day" data-d="${d.d}" aria-pressed="${d.d===S.sel}" title="${MONTHS[m]} ${d.d} — ${c}">
+      ${pset.has(d.d)?'<span class="star">★</span>':''}${d.station?`<span class="rx">☿${d.station==='R'?'℞':'→'}</span>`:''}
+      <span class="dn">${d.d}</span><span class="dg">${glyph}</span>
+      <span class="zs">${GLYPH[d.ms]}${d.ingress?'→'+GLYPH[d.ingress.to]:''}</span></button>`;
+  }
+  $('calGrid').innerHTML=html;
+  $('resetPower').style.display=pw.auto?'none':'inline-block';
+  $('powerList').innerHTML=pw.days.length?pw.days.map(n=>{
+    let why='your pick';
+    if(pw.auto&&pw.meta){const f=pw.meta.find(c=>c.d.d===n);if(f)why=f.why;}
+    return`<div class="power-item"><span class="pd">${MO3[m]} ${n}</span><span class="pr">${why} — green for ${SIGNS[sunInfo().idx]}</span></div>`;
+  }).join(''):'<div class="power-item"><span class="pr">No green days this month — lean on Layer 2 timing instead.</span></div>';
+  const cau=cautionDays(m);
+  $('cautionList').innerHTML=cau.length?cau.map(d=>`<button class="cau" data-action="select-day" data-d="${d.d}">${MO3[m]} ${d.d}${d.ev==='full'?' ○':' ☿℞'}</button>`).join(''):'<span style="font-size:.8rem;color:var(--faint)">No red days collide with retrograde or Full Moons this month. Nice.</span>';
+  renderExp();renderDayPanel();highlightWeather();
+}
+function renderExp(){
+  const keys=Object.keys(S.ratings);let match=0;
+  for(const k of keys){
+    const d=EPH.days.find(x=>x.key===k);if(!d)continue;
+    const c=dayColor(d),r=S.ratings[k];
+    if((c==='green'&&r>=4)||(c==='red'&&r<=2)||(c==='yellow'&&r===3))match++;
+  }
+  $('expChip').textContent='7-day experiment · '+keys.length+' logged'+(keys.length?' · '+Math.round(match/keys.length*100)+'% aligned':'');
+}
+function verdictFor(d){
+  const c=dayColor(d),out=[];
+  if(d.retro==='core')out.push(['v-warn','☿ Retrograde (hard block): review, repair, re-read — don\u2019t sign, don\u2019t buy big, don\u2019t launch tech.']);
+  else if(d.retro==='shadow')out.push(['v-warn','☿ Shadow period: double-check details; avoid signing if you can.']);
+  if(d.ev==='full')out.push([c==='red'?'v-bad':'','○ Full Moon: emotions peak — finish and release, don\u2019t launch.'+(c==='red'?' Especially not the hard talk today.':'')]);
+  if(c==='red')out.push(['v-bad','Red day for you: postpone hard talks and big decisions. Rest, tidy, solo work — red days aren\u2019t cursed, just don\u2019t force doors.']);
+  if(d.nmWin){
+    if(c==='green'&&!d.retro)out.push(['v-good','● Power window: New Moon energy on your green day — plant and start.']);
+    else if(c==='red')out.push(['','● New Moon favors solo starts — start the spreadsheet, postpone the conversation.']);
+    else out.push(['','● New Moon window: plant small within 2 days of the New Moon.']);
+  }else if(c==='green'&&!d.retro)out.push(['v-good','Green day: start, ask, meet, decide, sign, buy.']);
+  else if(c==='yellow')out.push(['','Steady day: routine, small steps, prep. Keep talks light.']);
+  const pm=pmCalc(d.m).pm,t=THEMES[pm-1];
+  out.push(['','Month theme — <b>'+t.name+'</b>: '+t.do]);
+  return out;
+}
+function renderDayPanel(){
+  const d=monthDays(S.month).find(x=>x.d===S.sel)||monthDays(S.month)[0];
+  S.sel=d.d;
+  const c=dayColor(d),asp=relation(sunInfo().idx,d.ms)[1];
+  const pill=c==='green'?'tb-green':c==='yellow'?'tb-yellow':'tb-red';
+  const pw=powerDays(S.month),isP=pw.days.includes(d.d);
+  const rating=S.ratings[d.key]||0;
+  const moonRow=d.ingress?`Moon in <b>${GLYPH[d.ms]} ${SIGNS[d.ms]}</b> at midday (${GLYPH[d.ingress.from]} ${SIGNS[d.ingress.from]} → ${GLYPH[d.ingress.to]} ${SIGNS[d.ingress.to]} today)`:`Moon in <b>${GLYPH[d.ms]} ${SIGNS[d.ms]}</b>`;
+  $('dayBody').innerHTML=`
+    <div class="eyebrow">Day verdict</div>
+    <div class="dp-date">${MONTHS[d.m]} ${d.d}, 2027</div>
+    <span class="dp-pill ${pill}">${c} · ${asp}</span>
+    <div class="dp-rows">
+      <div class="dp-row"><span class="ic">☾</span><span>${moonRow}</span></div>
+      ${d.ev?`<div class="dp-row"><span class="ic">${d.ev==='new'?'●':'○'}</span><span><b>${d.ev==='new'?'New Moon':'Full Moon'}</b> in ${SIGNS[d.ms]} today</span></div>`:''}
+      ${d.nmWin&&!d.ev?'<div class="dp-row"><span class="ic">●</span><span>Inside a New Moon start window</span></div>':''}
+      ${d.retro?`<div class="dp-row"><span class="ic">☿</span><span><b>${d.retro==='core'?'Mercury retrograde':'Mercury shadow period'}</b>${d.station?(d.station==='R'?' — stations retrograde today':' — stations direct today'):''}</span></div>`:''}
+    </div>
+    <div class="verdict">${verdictFor(d).map(([cls,txt])=>`<p class="${cls}">${txt}</p>`).join('')}</div>
+    <button class="btn ${isP?'btn-ghost':'btn-gold'} btn-sm" data-action="power" ${c!=='green'?'disabled title="Power days are green days — pick a green one" style="opacity:.45;cursor:not-allowed"':''}>${isP?'★ Remove power day':'☆ Make it a power day'}</button>
+    <div class="rate-row"><span class="lbl">How did it go?</span>${[1,2,3,4,5].map(n=>`<button class="rate-btn${rating===n?' on':''}" data-action="rate" data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="rate-hint">1 = rough · 5 = smooth. Green days should feel easier for starts; judge after 7 days, not 1.</div>`;
+}
+function renderWeather(){
+  $('nmTable').innerHTML=EPH.nm.map((p,i)=>`<tr data-m="${p.m}"><td>${i+1}</td><td><b>${fmtD(p.jd)}</b></td><td class="signcell">${GLYPH[p.sign]} ${SIGNS[p.sign]}</td><td>${fmtD(p.jd+2)}</td></tr>`).join('');
+  $('fmTable').innerHTML=EPH.fm.map((p,i)=>`<tr data-m="${p.m}"><td>${i+1}</td><td><b>${fmtD(p.jd)}</b></td><td class="signcell">${GLYPH[p.sign]} ${SIGNS[p.sign]}</td><td>${fmtD(p.jd-1)} – ${fmtD(p.jd+1)}</td></tr>`).join('');
+  $('rxTable').innerHTML=EPH.rx.map((r,i)=>{
+    const signs=r.signStart===r.signEnd?SIGNS[r.signStart]:SIGNS[r.signStart]+' → '+SIGNS[r.signEnd];
+    const mm=new Date(msOf(r.start)).getUTCMonth();
+    return`<tr data-m="${mm}"><td>${i+1}</td><td>${fmtD(r.shadowStart)}</td><td><b>${fmtD(r.start)}</b></td><td><b>${fmtD(r.end)}</b></td><td>${fmtD(r.shadowEnd)}</td><td class="signcell">${GLYPH[r.signStart]} ${signs}</td></tr>`;
+  }).join('');
+  highlightWeather();
+}
+function highlightWeather(){
+  document.querySelectorAll('#weather tbody tr').forEach(tr=>tr.classList.toggle('hl',tr.dataset.m!==undefined&&+tr.dataset.m===S.month));
+}
+function renderWorksheet(){
+  $('wsBody').innerHTML=MONTHS.map((m,i)=>{
+    const pm=pmCalc(i).pm,w=S.ws[i]||{};
+    return`<div class="ws-row"><span class="ws-mo">${m}</span><span class="ws-n">${pm}</span><span class="ws-th">${THEMES[pm-1].name}</span>
+      <input data-m="${i}" data-f="i" placeholder="One intention…" value="${(w.i||'').replace(/"/g,'&quot;')}">
+      <input data-m="${i}" data-f="a" placeholder="One action…" value="${(w.a||'').replace(/"/g,'&quot;')}">
+      <input data-m="${i}" data-f="s" placeholder="One skip…" value="${(w.s||'').replace(/"/g,'&quot;')}"></div>`;
+  }).join('');
+  wsProgress();
+}
+function wsProgress(){
+  let n=0;for(let i=0;i<12;i++){const w=S.ws[i];if(w&&(w.i||w.a||w.s))n++;}
+  $('wsCount').textContent=n+' / 12 months planned';$('wsBar').style.width=(n/12*100)+'%';
+}
+function renderAll(){renderMoonWidget();renderTheme();renderCalendar();renderWorksheet();}
+
+/* ================= export ================= */
+function planText(){
+  const m=S.month,{py,text}=pyCalc(),pm=pmCalc(m),t=THEMES[pm.pm-1],si=sunInfo();
+  const days=monthDays(m),pw=powerDays(m),cau=cautionDays(m);
+  const L=[];
+  L.push('POCKET ASTROLOGER 2027 — MY '+MONTHS[m].toUpperCase()+' PLAN');
+  L.push('Birthday: '+MONTHS[S.bm]+' '+S.bd+' · Sun in '+SIGNS[si.idx]);
+  L.push('');
+  L.push('THEME · Personal Year '+py+' ('+THEMES[py-1].name+') — '+text);
+  L.push(MONTHS[m]+': Personal Month '+pm.pm+' — '+t.name+'. '+t.vibe);
+  L.push('DO: '+t.do+'  SKIP: '+t.skip);
+  const w=S.ws[m]||{};
+  if(w.i||w.a||w.s){L.push('Intention: '+(w.i||'—')+' · Action: '+(w.a||'—')+' · Skip: '+(w.s||'—'));}
+  L.push('');
+  L.push('MY 3 POWER DAYS: '+(pw.days.map(n=>MO3[m]+' '+n).join(', ')||'none — lean on Layer 2'));
+  L.push('HANDLE WITH CARE: '+(cau.map(d=>MO3[m]+' '+d.d).join(', ')||'none'));
+  L.push('');
+  L.push('WEATHER THIS MONTH:');
+  EPH.nm.filter(p=>p.m===m).forEach(p=>L.push('● New Moon '+fmtD(p.jd)+' in '+SIGNS[p.sign]+' — start within 2 days'));
+  EPH.fm.filter(p=>p.m===m).forEach(p=>L.push('○ Full Moon '+fmtD(p.jd)+' in '+SIGNS[p.sign]+' — finish, release'));
+  EPH.rx.forEach(r=>{if(new Date(msOf(r.shadowStart)).getUTCMonth()<=m&&new Date(msOf(r.shadowEnd)).getUTCMonth()>=m)L.push('☿ Retrograde band '+fmtD(r.shadowStart)+' – '+fmtD(r.shadowEnd)+' (core '+fmtD(r.start)+' – '+fmtD(r.end)+') — review, don\u2019t sign');});
+  L.push('');
+  L.push('GREEN days: '+days.filter(d=>dayColor(d)==='green').map(d=>d.d).join(', '));
+  L.push('RED days: '+days.filter(d=>dayColor(d)==='red').map(d=>d.d).join(', '));
+  L.push('');
+  L.push('Sun-sign level timing — broad strokes, not surgery. Full precision: Personalized Astrology Calendar 2027 by Claire · thenatalcompass.etsy.com');
+  L.push('For reflection and entertainment — not medical, legal or financial advice. © 2026 TheNatalCompass');
+  return L.join('\n');
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._h);toast._h=setTimeout(()=>t.classList.remove('show'),2400);}
+async function copyPlan(){
+  const txt=planText();
+  try{await navigator.clipboard.writeText(txt);toast('Month plan copied ✦ paste it anywhere');}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('Month plan copied ✦');}catch(e2){toast('Copy failed — use Download instead');}
+    ta.remove();
+  }
+}
+function downloadPlan(){
+  const blob=new Blob([planText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='pocket-astrologer-'+MONTHS[S.month].toLowerCase()+'-2027.txt';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Downloading your plan ✦');
+}
+
+/* ================= events ================= */
+$('birthMonth').addEventListener('change',e=>{S.bm=+e.target.value;rebuildDays();save();renderAll();});
+$('birthDay').addEventListener('change',e=>{S.bd=+e.target.value;save();renderAll();});
+$('sunSign').addEventListener('change',e=>{S.sun=+e.target.value;save();renderAll();});
+let wsT;
+$('wsBody').addEventListener('input',e=>{
+  const inp=e.target;if(!inp.dataset.f)return;
+  const m=+inp.dataset.m;S.ws[m]=S.ws[m]||{};S.ws[m][inp.dataset.f]=inp.value;
+  clearTimeout(wsT);wsT=setTimeout(()=>{save();wsProgress();const s=$('wsSaved');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1400);},400);
+});
+let resetArmed=false;
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const act=el.dataset.action;
+  if(act==='select-day'){S.sel=+el.dataset.d;save();renderCalendar();openSheet();}
+  else if(act==='close-sheet')closeSheet();
+  else if(act==='chip-month'){S.month=+el.dataset.m;S.sel=1;save();renderTheme();renderCalendar();}
+  else if(act==='prev-month'){S.month=(S.month+11)%12;S.sel=1;save();renderTheme();renderCalendar();}
+  else if(act==='next-month'){S.month=(S.month+1)%12;S.sel=1;save();renderTheme();renderCalendar();}
+  else if(act==='rate'){
+    const d=monthDays(S.month).find(x=>x.d===S.sel);
+    const n=+el.dataset.n;
+    if(S.ratings[d.key]===n)delete S.ratings[d.key];else S.ratings[d.key]=n;
+    save();renderExp();renderDayPanel();
+  }
+  else if(act==='power'){
+    const d=monthDays(S.month).find(x=>x.d===S.sel);
+    if(dayColor(d)!=='green')return;
+    const pw=powerDays(S.month);let arr=pw.auto?pw.days.slice():(S.overrides[S.month]||[]).slice();
+    if(arr.includes(d.d))arr=arr.filter(x=>x!==d.d);
+    else{if(arr.length>=3){toast('You already have 3 power days — remove one first');return;}arr.push(d.d);}
+    S.overrides[S.month]=arr;save();renderCalendar();
+    toast(arr.includes(d.d)?'★ Power day set':'Power day removed');
+  }
+  else if(act==='reset-power'){delete S.overrides[S.month];save();renderCalendar();toast('Back to suggested power days');}
+  else if(act==='reset-log'){
+    if(!resetArmed){resetArmed=true;el.textContent='Sure?';setTimeout(()=>{resetArmed=false;el.textContent='Reset log';},2600);return;}
+    S.ratings={};save();resetArmed=false;el.textContent='Reset log';renderExp();renderDayPanel();toast('Experiment log cleared');
+  }
+  else if(act==='copy-plan')copyPlan();
+  else if(act==='download-plan')downloadPlan();
+});
+
+/* ================= starfield ================= */
+const cv=$('stars'),ctx=cv.getContext('2d');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars=[],shoot=null,rafId=null,nextShoot=4000,dpr=1;
+function sizeCanvas(){
+  const small=innerWidth<768;
+  dpr=Math.min(window.devicePixelRatio||1,small?1.5:2);
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.min(small?130:220,Math.round(innerWidth*innerHeight/(small?13000:9000)));
+  stars=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+0.3,depth:Math.random()*0.7+0.3,ph:Math.random()*Math.PI*2,sp:Math.random()*0.6+0.25}));
+}
+function drawStars(t){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  const sy=window.scrollY;
+  for(const s of stars){
+    const tw=reduced?0.75:0.45+0.55*Math.abs(Math.sin(s.ph+t*0.001*s.sp));
+    const y=((s.y-sy*s.depth*0.12)%innerHeight+innerHeight)%innerHeight;
+    const x=reduced?s.x:(s.x+t*0.002*s.sp)%innerWidth;
+    ctx.globalAlpha=tw*0.9;
+    ctx.fillStyle=s.r>1.1?'#ffd98a':'#cdd6ff';
+    ctx.beginPath();ctx.arc(x,y,s.r,0,6.283);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(!reduced){
+    if(!shoot&&t>nextShoot){shoot={x:Math.random()*innerWidth*0.7+innerWidth*0.15,y:Math.random()*innerHeight*0.3,vx:5.5,vy:2.6,life:1};}
+    if(shoot){
+      shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life-=0.02;
+      const g=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);
+      g.addColorStop(0,'rgba(255,217,138,'+Math.max(0,shoot.life)+')');g.addColorStop(1,'rgba(255,217,138,0)');
+      ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*14,shoot.y-shoot.vy*14);ctx.stroke();
+      if(shoot.life<=0||shoot.x>innerWidth+60){shoot=null;nextShoot=t+6000+Math.random()*7000;}
+    }
+  }
+}
+function loop(t){drawStars(t);rafId=requestAnimationFrame(loop);}
+function startLoop(){if(rafId===null&&!reduced)rafId=requestAnimationFrame(loop);}
+function stopLoop(){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+sizeCanvas();drawStars(0);startLoop();
+document.addEventListener('visibilitychange',()=>{document.hidden?stopLoop():startLoop();});
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{sizeCanvas();if(reduced)drawStars(0);},150);});
+
+/* ================= reveals & scrollspy ================= */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(x=>{
+  if(x.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.dataset.spy===x.target.id));}
+}),{rootMargin:'-40% 0px -55% 0px'});
+['theme','calendar','weather','worksheet'].forEach(id=>spy.observe($(id)));
+
+/* ================= init ================= */
+buildSelects();renderWeather();renderAll();
+
+}catch(err){
+  document.documentElement.classList.remove('js');
+  var bb=document.getElementById('bootBanner');
+  if(bb){bb.innerHTML='<span class="bb-title">⚠ Live calculations could not start</span>Reload the page, or open it in Safari / Chrome. The worked example below still shows how the system reads.';}
+}
+})();
+</script>
+</body>
+</html>
